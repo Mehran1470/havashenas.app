@@ -23,7 +23,9 @@
     '.hsa-adv-h{font-size:17px;font-weight:600;margin-top:8px}' +
     '.hsa-adv-b{font-size:14px;line-height:1.45;margin-top:4px;opacity:.9}' +
     '.hsa-adv-more{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-card-line);font-size:14px}' +
-    '.hsa-adv-item{margin-top:12px;padding-top:12px;border-top:1px solid var(--adv-card-line)}';
+    '.hsa-adv-item{margin-top:12px;padding-top:12px;border-top:1px solid var(--adv-card-line)}' +
+    '.hsa-site{display:block;flex:none;margin:20px 8px 10px;padding:14px;border-radius:16px;text-align:center;direction:rtl;font-size:15px;font-weight:800;text-decoration:none;color:#03130a;background:#39ff14;box-shadow:0 0 12px #39ff14,0 0 28px rgba(57,255,20,.6);animation:hsaBounce 1.2s ease-in-out infinite}' +
+    '@keyframes hsaBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}';
   document.head.appendChild(st);
 
   function fa(n, d) { return Number(n).toLocaleString('fa-IR', { maximumFractionDigits: d || 0, useGrouping: false }); }
@@ -113,6 +115,16 @@
     if (parent) parent.appendChild(e);
     return e;
   }
+
+  /* ---------- دکمه‌ی سایت در تنظیمات ---------- */
+  ['#settingsModal .modal-panel', '#advSettings .adv-set-scroll'].forEach(function (q) {
+    var box = document.querySelector(q);
+    if (!box) return;
+    var a = el('a', 'hsa-site', '🌐 مهرانزاری1470 هواشناسی هرمزگان', box);
+    a.href = 'https://mehran1470.github.io/havashenas/';
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
 
   /* ---------- حالت ساده ---------- */
   var wrap = el('div', 'hsa-wrap');
