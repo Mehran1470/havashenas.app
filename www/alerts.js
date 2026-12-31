@@ -25,7 +25,9 @@
     '.hsa-adv-more{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--adv-card-line);font-size:14px}' +
     '.hsa-adv-item{margin-top:12px;padding-top:12px;border-top:1px solid var(--adv-card-line)}' +
     '.hsa-site{display:block;flex:none;margin:20px 8px 10px;padding:14px;border-radius:16px;text-align:center;direction:rtl;font-size:15px;font-weight:800;text-decoration:none;color:#03130a;background:#39ff14;box-shadow:0 0 12px #39ff14,0 0 28px rgba(57,255,20,.6);animation:hsaBounce 1.2s ease-in-out infinite}' +
-    '@keyframes hsaBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}';
+    '@keyframes hsaBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}' +
+    'html.hsa-lite *,html.hsa-lite *::before,html.hsa-lite *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}' +
+    'html.hsa-lite .adv-sky,html.hsa-lite .adv-flash,html.hsa-lite .adv-bolt{display:none!important}';
   document.head.appendChild(st);
 
   function fa(n, d) { return Number(n).toLocaleString('fa-IR', { maximumFractionDigits: d || 0, useGrouping: false }); }
@@ -116,15 +118,43 @@
     return e;
   }
 
-  /* ---------- دکمه‌ی سایت در تنظیمات ---------- */
-  ['#settingsModal .modal-panel', '#advSettings .adv-set-scroll'].forEach(function (q) {
-    var box = document.querySelector(q);
+  /* ---------- حالت سبک (بدون انیمیشن) و دکمه‌ی سایت در تنظیمات ---------- */
+  var LITE_KEY = 'havashenas_lite', boxes = [];
+  function isLite() {
+    var saved = null;
+    try { saved = localStorage.getItem(LITE_KEY); } catch (e) {}
+    if (saved !== null) return saved === '1';
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 4;
+  }
+  function applyLite(on) {
+    document.documentElement.classList.toggle('hsa-lite', on);
+    boxes.forEach(function (b) { b.checked = on; });
+  }
+
+  [['#settingsModal .modal-panel', 'toggle-row', 'toggle-switch'], ['#advSettings .adv-set-scroll', 'adv-set-row', 'adv-toggle']].forEach(function (q) {
+    var box = document.querySelector(q[0]);
     if (!box) return;
+    var group = el('div', q[1] === 'adv-set-row' ? 'adv-set-group' : 'settings-group', '', box);
+    group.style.flex = 'none';
+    var row = el('div', q[1], '', group);
+    el('span', '', 'حالت سبک (بدون انیمیشن)', row);
+    var label = el('label', q[2], '', row);
+    var input = el('input', '', '', label);
+    input.type = 'checkbox';
+    el(q[2] === 'adv-toggle' ? 'i' : 'span', q[2] === 'adv-toggle' ? '' : 'toggle-slider', '', label);
+    input.addEventListener('change', function () {
+      try { localStorage.setItem(LITE_KEY, input.checked ? '1' : '0'); } catch (e) {}
+      applyLite(input.checked);
+    });
+    boxes.push(input);
+
     var a = el('a', 'hsa-site', '🌐 مهرانزاری1470 هواشناسی هرمزگان', box);
     a.href = 'https://mehran1470.github.io/havashenas/';
     a.target = '_blank';
     a.rel = 'noopener';
   });
+  applyLite(isLite());
 
   /* ---------- حالت ساده ---------- */
   var wrap = el('div', 'hsa-wrap');
