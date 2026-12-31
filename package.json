@@ -2,7 +2,7 @@
   "name": "havashenas-app",
   "version": "1.0.0",
   "scripts": {
-    "postinstall": "cat www/fx.js >> www/alerts.js && sed -i 's#<head>#<head><script src=\"offline.js\"></script>#' www/index.html && curl -fsSL https://raw.githubusercontent.com/Mehran1470/havashenas/main/marine.html -o www/marine.html"
+    "postinstall": "cat www/fx.js www/site.js >> www/alerts.js && sed -i 's#<head>#<head><script src=\"offline.js\"></script>#' www/index.html && curl -fsSL https://raw.githubusercontent.com/Mehran1470/havashenas/main/marine.html -o www/marine.html"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0",
