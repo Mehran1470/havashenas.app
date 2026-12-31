@@ -1,6 +1,9 @@
 {
   "name": "havashenas-app",
   "version": "1.0.0",
+  "scripts": {
+    "postinstall": "cat www/fx.js >> www/alerts.js"
+  },
   "dependencies": {
     "@capacitor/core": "^8.0.0",
     "@capacitor/android": "^8.0.0"
